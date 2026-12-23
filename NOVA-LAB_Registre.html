@@ -1,0 +1,42 @@
+<!doctype html><html lang=fr><meta charset=utf-8><title>NOVA LAB · Registre</title>
+<style>body{max-width:900px;margin:4% auto;padding:20px;background:#eff5f5;color:#142f49;font:16px/1.5 system-ui}b,a,h2{color:#006c69}article,section{background:white;padding:22px;margin:16px 0;border-radius:12px;overflow-wrap:anywhere}button,select{background:#006c69;color:white;padding:10px;border:none;border-radius:6px;margin:5px;cursor:pointer}textarea{width:98%;padding:8px}small{display:block}input{max-width:100%}</style>
+<b>NOVA LAB　 /　 VEILLE STRATÉGIQUE</b><h1>Registre de veille</h1>
+<section>Collez le bloc JSON du bulletin, sans les balises. Seuls les contenus publics autorisés sont admis.
+<textarea id=raw rows=5 aria-label="Bulletin JSON"></textarea>
+<button onclick="add()">Importer le bulletin</button><button onclick="save()">Exporter la sauvegarde</button>
+<p>Restaurer une sauvegarde <input type=file id=file accept=".json"></p>
+<small>Session locale en mémoire. Exportez avant de fermer. La restauration remplace la session. Aucun envoi externe.</small></section>
+<b id=msg role=status></b><main id=list></main>
+<details><summary>Laboratoire · cinq essais isolés</summary><button onclick="test()">Exécuter les tests</button><pre id=logs></pre></details>
+<script>
+let db={rows:[],journal:[]}
+function processBatch(b,d){
+if(!/^\d{4}-\d\d-\d\d$/.test(b.jour)||!Array.isArray(b.items)||!Array.isArray(b.erreurs))throw Error('Format du bulletin incorrect')
+let n=0,k=0,q=0
+for(let x of b.items){
+let u=new URL(x.url)
+if(u.protocol!='https:'||u.username||u.password||!['openai.com','www.openai.com','cnil.fr','www.cnil.fr','github.com','www.cert.ssi.gouv.fr','cert.ssi.gouv.fr'].includes(u.hostname)||u.hostname=='github.com'&&!u.pathname.startsWith('/n8n-io/n8n/releases')||!['titre','impact','action','domaine','date'].every(y=>typeof x[y]=='string'&&x[y].trim())||!/^\d{4}-\d\d-\d\d$/.test(x.date))throw Error('Source ou champs à contrôler')
+u.hash='';for(let p of [...u.searchParams.keys()])if(/^utm_|^gclid$/i.test(p))u.searchParams.delete(p)
+let url=u.href.replace(/\/$/,'')
+if(d.rows.some(r=>r.url==url&&r.date==x.date)){k++;continue}
+let state=x.statut=='source consultée'?'À relire':'À confirmer'
+if(state=='À confirmer')q++
+d.rows.unshift({...x,url,jour:b.jour,state,note:''});n++
+}
+let out=b.jour+' · '+(n||k?n+' ajout(s), '+k+' doublon(s), '+q+' à confirmer':b.erreurs.length?'Aucun ajout':'Aucune nouveauté')+(b.erreurs.length?' · Couverture partielle : '+b.erreurs.join(', '):'')
+d.journal.unshift(out);return out}
+function add(){try{let d=structuredClone(db);processBatch(JSON.parse(raw.value),d);db=d;raw.value='';show()}catch(e){msg.textContent=e.message}}
+function el(t,s,p){let x=document.createElement(t);x.textContent=s;p.append(x);return x}
+function show(){list.replaceChildren();msg.textContent=db.rows.length+' signal(s) en mémoire';for(let j of db.journal)el('p',j,list)
+for(let r of db.rows){let a=el('article','',list);el('b',r.domaine+' · '+r.date+' · collecte '+r.jour,a);el('h2',r.titre,a);if(/^https:\/\//.test(r.url)){let l=el('a',r.url,a);l.href=r.url;l.target='_blank';l.rel='noreferrer'}
+el('p','Statut initial : '+r.statut,a);el('p','Impact proposé · '+r.impact,a);el('p','Action proposée · '+r.action,a)
+let t=el('textarea','',a);t.placeholder='Preuve, rôle du valideur, date et décision';t.value=r.note;t.oninput=()=>r.note=t.value
+let s=el('select','',a);for(let z of ['À relire','À confirmer','Validé','Écarté'])el('option',z,s);s.value=r.state;s.onchange=()=>{if(s.value=='Validé'&&!r.note.trim()){s.value=r.state;alert('Consignez la vérification avant validation.');return}r.state=s.value}}}
+function save(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='NOVA-registre.json';a.click()}
+file.onchange=async()=>{try{let d=JSON.parse(await file.files[0].text());if(!Array.isArray(d.rows)||!Array.isArray(d.journal))throw Error();if(!db.rows.length||confirm('Remplacer la session ?')){db=d;show()}}catch{msg.textContent='Sauvegarde illisible'}}
+function test(){let d={rows:[],journal:[]},x={titre:'Génération d’images 4o',date:'2025-03-25',url:'https://openai.com/index/introducing-4o-image-generation/',statut:'source consultée',impact:'Création de visuels',action:'Évaluer la qualité',domaine:'Technologie'}
+logs.textContent=''
+for(let [name,items,erreurs,expected] of [['Normal',[x],[],'1 ajout'],['Vide',[],[],'Aucune nouveauté'],['Panne',[],['CERT-FR'],'Couverture partielle'],['Doublon',[{...x,url:x.url+'?utm_source=test'}],[],'1 doublon'],['Doute',[{...x,titre:'Hypothèse fictive',url:'https://www.cnil.fr/fr/test-fictif',statut:'à confirmer'}],[],'1 à confirmer']]){
+let o=processBatch({jour:'2026-12-21',erreurs,items},d);logs.textContent+=(o.includes(expected)?'OK ':'ÉCHEC ')+name+' · '+o+'\n'}}
+show()
+</script></html>

@@ -1,0 +1,42 @@
+{
+  "jour": "2026-12-23",
+  "erreurs": [],
+  "items": [
+    {
+      "date": "2026-12-22",
+      "url": "https://github.com/n8n-io/n8n/releases/tag/n8n@2.50.18",
+      "titre": "n8n 2.50.18 corrige la lecture Azure Blob",
+      "domaine": "Technologie",
+      "statut": "source consultée",
+      "impact": "Amélioration potentielle des performances et de la fiabilité des workflows Azure Blob.",
+      "action": "Responsable infrastructure — Identifier les workflows concernés et tester la mise à jour après sauvegarde."
+    },
+    {
+      "date": "2026-12-22",
+      "url": "https://github.com/n8n-io/n8n/releases/tag/n8n@3.8.0",
+      "titre": "Préversion n8n 3.8.0 et améliorations de l'assistant IA",
+      "domaine": "Technologie",
+      "statut": "source consultée",
+      "impact": "Amélioration potentielle de la configuration et de la gouvernance des automatisations assistées par IA.",
+      "action": "Responsable automatisation — Tester en environnement isolé et attendre la stabilisation avant la production."
+    },
+    {
+      "date": "2026-12-22",
+      "url": "https://openai.com/index/openai-safety-cases-update/",
+      "titre": "OpenAI systématise les dossiers de sécurité pour ses travaux de recherche IA",
+      "domaine": "Risques",
+      "statut": "à confirmer",
+      "impact": "Possibilité de renforcer la maîtrise des risques liés aux agents IA.",
+      "action": "Responsable IA et sécurité — Préparer une fiche de validation préalable des agents IA."
+    },
+    {
+      "date": "2026-12-22",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates/",
+      "titre": "ChatGPT enrichit ses outils de recherche et de sélection d'entreprises",
+      "domaine": "Technologie",
+      "statut": "à confirmer",
+      "impact": "Réduction potentielle du temps de présélection des entreprises à acquérir.",
+      "action": "Direction stratégique — Vérifier la couverture des PME françaises, les tarifs et les conditions d'accès."
+    }
+  ]
+}

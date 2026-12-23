@@ -1,0 +1,42 @@
+{
+  "jour": "2026-12-22",
+  "erreurs": [],
+  "items": [
+    {
+      "date": "2026-12-21",
+      "url": "https://www.cert.ssi.gouv.fr/alerte/CERTFR-2026-ALE-018/",
+      "titre": "Actualisation de l’alerte critique Mitel MiCollab et MiVoice",
+      "domaine": "Risques",
+      "statut": "source consultée",
+      "impact": "Risque de compromission si les infrastructures utilisent les produits concernés.",
+      "action": "Responsable technique : vérifier l’exposition et les correctifs applicables."
+    },
+    {
+      "date": "2026-12-21",
+      "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.17",
+      "titre": "Publication de n8n 2.50.17",
+      "domaine": "Technologie",
+      "statut": "source consultée",
+      "impact": "Amélioration potentielle de la fluidité et de la fiabilité des automatisations.",
+      "action": "Responsable technique : tester la mise à jour en préproduction."
+    },
+    {
+      "date": "2026-12-21",
+      "url": "https://www.cnil.fr/fr/approbation-certification-sous-traitant-rgpd",
+      "titre": "Approbation de la certification européenne Sous-traitant RGPD",
+      "domaine": "Réglementation",
+      "statut": "source consultée",
+      "impact": "Possibilité de différenciation commerciale et évolution des critères de sélection des prestataires.",
+      "action": "Référent conformité : étudier le référentiel et suivre le webinaire du 2 mars 2027."
+    },
+    {
+      "date": "2026-12-21",
+      "url": "https://openai.com/index/voyager/",
+      "titre": "Présentation du programme OpenAI Voyager",
+      "domaine": "Technologie",
+      "statut": "source consultée",
+      "impact": "Possibilité de développer de nouvelles prestations assistées par IA.",
+      "action": "Direction : examiner les conditions d’accès et identifier un cas d’usage pertinent."
+    }
+  ]
+}
